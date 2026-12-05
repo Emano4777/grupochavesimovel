@@ -2,6 +2,7 @@ import os
 import json
 import unicodedata
 from datetime import date
+from urllib.parse import quote
 from flask import Flask, render_template, request, abort, Response
 
 # Pastas
@@ -666,6 +667,31 @@ def imovel_detalhe(id_imovel):
         ],
     }]
     return render_template("imovel.html", imovel=imovel, outros=outros, jsonld=json.dumps(jsonld, ensure_ascii=False))
+
+
+@app.route("/adscodex/privacidade")
+def adscodex_privacidade():
+    return render_template(
+        "adscodex_privacidade.html",
+        titulo="Política de privacidade",
+        exclusao=False,
+        link_privacidade=_adscodex_link_contato("Privacidade de dados do app adscodex"),
+    )
+
+
+@app.route("/adscodex/exclusao-de-dados")
+def adscodex_exclusao():
+    return render_template(
+        "adscodex_privacidade.html",
+        titulo="Exclusão de dados",
+        exclusao=True,
+        link_privacidade=_adscodex_link_contato("Solicitação de exclusão de dados do app adscodex"),
+    )
+
+
+def _adscodex_link_contato(assunto):
+    numero = WHATSAPP_PHONE.removeprefix("+")
+    return f"https://wa.me/{numero}?text={quote(assunto)}"
 
 
 @app.route("/robots.txt")

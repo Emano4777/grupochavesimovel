@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} | adscodex</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    body { margin: 0; background: #f6f5ef; color: #182721; font: 1rem/1.65 system-ui, sans-serif; }
+    header { background: #18392f; color: #fff; }
+    header p, main, footer { margin: 0 auto; max-width: 46rem; padding: 1.25rem 1.5rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: .3rem 0 1.25rem; }
+    h2 { margin-top: 1.9rem; font-size: 1.25rem; }
+    a { color: #165644; text-underline-offset: .2em; }
+    .botao { display: inline-block; background: #165644; padding: .65rem 1rem; border-radius: .35rem; color: #fff; font-weight: 600; }
+    footer { border-top: 1px solid #b6c6be; }
+  </style>
+</head>
+<body>
+  <header><p>Grupo Chaves Imóveis · adscodex</p></header>
+  <main>
+    <h1>{{ titulo }}</h1>
+    {% if exclusao %}
+    <p>Se você autorizou o adscodex na Meta ou entrou em contato por um anúncio do Grupo Chaves Imóveis, pode solicitar a exclusão dos dados pessoais tratados por meio do app.</p>
+    <ol>
+      <li>Envie um pedido pelo WhatsApp comercial. Informe que o pedido se refere ao adscodex e indique, se souber, o canal e a data aproximada do contato. Guarde senhas, códigos e documentos para si neste primeiro contato.</li>
+      <li>A Emanuel Tecnologia Ltda pode pedir uma confirmação de identidade proporcional ao pedido para proteger os dados do titular. A empresa informará o resultado pelo canal usado no atendimento.</li>
+      <li>Quando a exclusão for aplicável, os dados sob controle da empresa serão eliminados. Se houver dados que precisem ser mantidos por obrigação legal ou outra hipótese de conservação, a empresa informará o motivo.</li>
+    </ol>
+    <p>Se você autorizou o aplicativo, também pode revisar e remover essa autorização nas configurações da sua conta da Meta. Para excluir dados sob controle da empresa, envie o pedido pelo contato abaixo.</p>
+    <p><a class="botao" href="{{ link_privacidade }}">Solicitar exclusão pelo WhatsApp</a></p>
+    {% else %}
+    <p>A Emanuel Tecnologia Ltda é responsável pelo tratamento de dados no adscodex, app que apoia a gestão dos anúncios, das publicações e dos atendimentos do Grupo Chaves Imóveis nas plataformas da Meta.</p>
+    <h2>Dados tratados e finalidades</h2>
+    <p>Quando um administrador autorizado conecta uma conta, o app pode receber identificadores e informações dos ativos autorizados, como contas de anúncios, Páginas, perfis profissionais e contas de WhatsApp Business. Esses dados permitem autenticar a integração, preparar e gerenciar campanhas e publicações e consultar métricas.</p>
+    <p>Quando uma pessoa interage com um anúncio ou inicia um atendimento, o tratamento pode envolver nome, número de telefone, mensagens e respostas que ela fornece, conforme os recursos usados. Esses dados servem para responder ao contato, esclarecer informações sobre imóveis e organizar visitas solicitadas.</p>
+    <h2>Compartilhamento e conservação</h2>
+    <p>A Meta processa dados nos serviços Facebook, Instagram e WhatsApp. As informações necessárias à operação podem ser acessadas pela equipe autorizada e pelos prestadores que dão suporte à integração ou ao atendimento. Os dados são conservados pelo tempo necessário para as finalidades acima e para atender obrigações legais ou exercer direitos, quando aplicável.</p>
+    <h2>Seus direitos e contato</h2>
+    <p>Você pode pedir confirmação do tratamento, acesso ou correção dos seus dados, além de exclusão nas hipóteses aplicáveis e dos demais direitos previstos na LGPD. Use o WhatsApp comercial para falar com a empresa ou consulte o procedimento de exclusão.</p>
+    <p><a class="botao" href="{{ link_privacidade }}">Falar sobre meus dados pelo WhatsApp</a></p>
+    {% endif %}
+  </main>
+  <footer>
+    <a href="{{ url_for('imoveis_home') }}">Grupo Chaves Imóveis</a> ·
+    {% if exclusao %}<a href="{{ url_for('adscodex_privacidade') }}">Política de privacidade</a>
+    {% else %}<a href="{{ url_for('adscodex_exclusao') }}">Instruções de exclusão de dados</a>{% endif %}
+  </footer>
+</body>
+</html>
